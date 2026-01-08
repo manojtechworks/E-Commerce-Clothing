@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="login.html" class="icon-btn" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Banner -->
+    <section class="about-banner">
+        <div class="banner-image">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1920&h=800&fit=crop" alt="About Us">
+        </div>
+        <div class="banner-overlay">
+            <h1 class="fade-in-up">Our Story</h1>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="story-section fade-in">
+                <h2>Who We Are</h2>
+                <p>FASHION is more than just a clothing brand – we're a movement towards sustainable, accessible, and empowering fashion. Founded in 2020, our mission has been to create premium quality clothing that helps individuals express their unique style while making a positive impact on the world.</p>
+                <p>We believe that fashion should be inclusive, sustainable, and accessible to everyone. Every piece in our collection is carefully curated and crafted with attention to detail, ensuring both style and quality.</p>
+            </div>
+
+            <div class="mission-values">
+                <div class="mission-card fade-in">
+                    <h3>Our Mission</h3>
+                    <p>To democratize premium fashion and make it accessible to everyone, while maintaining the highest standards of quality, sustainability, and ethical production.</p>
+                </div>
+                <div class="mission-card fade-in">
+                    <h3>Our Values</h3>
+                    <ul>
+                        <li>✓ Sustainability & Ethical Production</li>
+                        <li>✓ Inclusivity & Diversity</li>
+                        <li>✓ Quality & Craftsmanship</li>
+                        <li>✓ Innovation & Technology</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="team-section fade-in">
+                <h2>Meet the Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Team Member">
+                        <h4>Alex Johnson</h4>
+                        <p>Founder & CEO</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Team Member">
+                        <h4>Sarah Williams</h4>
+                        <p>Creative Director</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Team Member">
+                        <h4>Michael Chen</h4>
+                        <p>Head of Design</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sustainability-section fade-in">
+                <div class="sustainability-image">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=600&fit=crop" alt="Sustainability">
+                </div>
+                <div class="sustainability-content">
+                    <h2>Sustainability</h2>
+                    <p>We're committed to reducing our environmental impact through sustainable practices, ethical sourcing, and eco-friendly materials. Our goal is to achieve carbon neutrality by 2025.</p>
+                    <ul>
+                        <li>✓ 100% Organic Cotton</li>
+                        <li>✓ Recycled Materials</li>
+                        <li>✓ Ethical Manufacturing</li>
+                        <li>✓ Carbon-Neutral Shipping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

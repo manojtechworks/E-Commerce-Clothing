@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="login.html" class="icon-btn" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon active" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">2</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Page -->
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title fade-in">Shopping Cart</h1>
+            <div class="cart-wrapper">
+                <div class="cart-items">
+                    <div class="cart-item fade-in">
+                        <div class="cart-item-image">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&h=200&fit=crop" alt="Product">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3>Classic Denim Jacket</h3>
+                            <p class="cart-item-size">Size: L | Color: Blue</p>
+                            <p class="cart-item-price">$89.99</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">−</button>
+                                <input type="number" value="1" min="1" class="qty-input" readonly>
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                        </div>
+                        <div class="cart-item-total">$89.99</div>
+                    </div>
+                    <div class="cart-item fade-in">
+                        <div class="cart-item-image">
+                            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=200&h=200&fit=crop" alt="Product">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3>Premium Cotton T-Shirt</h3>
+                            <p class="cart-item-size">Size: M | Color: White</p>
+                            <p class="cart-item-price">$39.99</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">−</button>
+                                <input type="number" value="1" min="1" class="qty-input" readonly>
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                        </div>
+                        <div class="cart-item-total">$39.99</div>
+                    </div>
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$129.98</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>$9.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span>$11.70</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>$151.67</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-large btn-block">Proceed to Checkout</a>
+                    <a href="shop.html" class="btn btn-outline btn-block">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function updateQuantity(btn, change) {
+            const input = btn.parentElement.querySelector('.qty-input');
+            const newValue = parseInt(input.value) + change;
+            if (newValue >= 1) {
+                input.value = newValue;
+                updateCartTotal();
+            }
+        }
+        
+        function removeItem(btn) {
+            btn.closest('.cart-item').style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => {
+                btn.closest('.cart-item').remove();
+                updateCartTotal();
+            }, 300);
+        }
+        
+        function updateCartTotal() {
+            // Update cart totals logic here
+            console.log('Cart updated');
+        }
+    </script>
+</body>
+</html>

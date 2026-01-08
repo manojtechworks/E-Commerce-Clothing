@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link active">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="login.html" class="icon-btn" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="fade-in">Shop</h1>
+            <p class="fade-in">Discover our latest collections</p>
+        </div>
+    </section>
+
+    <!-- Filters and Sort -->
+    <section class="shop-filters">
+        <div class="container">
+            <div class="filters-wrapper">
+                <button class="filter-toggle" id="filterToggle">Filters</button>
+                <div class="filters-panel" id="filtersPanel">
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <div class="filter-options">
+                            <label><input type="checkbox" value="S"> S</label>
+                            <label><input type="checkbox" value="M"> M</label>
+                            <label><input type="checkbox" value="L"> L</label>
+                            <label><input type="checkbox" value="XL"> XL</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Color</h4>
+                        <div class="filter-options color-options">
+                            <span class="color-option" data-color="black" style="background: #000;"></span>
+                            <span class="color-option" data-color="white" style="background: #fff;"></span>
+                            <span class="color-option" data-color="red" style="background: #ff0000;"></span>
+                            <span class="color-option" data-color="blue" style="background: #0066cc;"></span>
+                            <span class="color-option" data-color="green" style="background: #00cc00;"></span>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Price</h4>
+                        <div class="price-range">
+                            <input type="range" min="0" max="500" value="500" id="priceRange">
+                            <div class="price-display">$0 - $<span id="priceValue">500</span></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+                </div>
+                <div class="sort-options">
+                    <label>Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="popular">Popularity</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="shop-products">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded -->
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(1)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Classic Denim Jacket</h3>
+                        <p class="product-price">₹889.99</p>
+                        <a href="product-detail.html?id=1" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=1&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="/images/tshirt.png" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(2)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Cotton T-Shirt</h3>
+                        <p class="product-price">₹589.99</p>
+                        <a href="product-detail.html?id=2" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=2&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(3)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Elegant Dress</h3>
+                        <p class="product-price">₹1299.99</p>
+                        <a href="product-detail.html?id=3" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=3&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(4)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Stylish Sneakers</h3>
+                        <p class="product-price">₹1199.99</p>
+                        <a href="product-detail.html?id=4" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=4&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(5)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Leather Boots</h3>
+                        <p class="product-price">₹1599.99</p>
+                        <a href="product-detail.html?id=5" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=5&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(6)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Casual Pants</h3>
+                        <p class="product-price">₹799.99</p>
+                        <a href="product-detail.html?id=6" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=6&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(7)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Summer Blouse</h3>
+                        <p class="product-price">₹499.99</p>
+                        <a href="product-detail.html?id=7" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=7&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&h=800&fit=crop" alt="Product">
+                        <div class="product-overlay">
+                            <button class="btn-icon" aria-label="Quick View">👁️</button>
+                            <button class="btn-icon" aria-label="Wishlist">♡</button>
+                            <button class="btn-icon" onclick="addToCart(8)" aria-label="Add to Cart">🛒</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wool Sweater</h3>
+                        <p class="product-price">₹999.99</p>
+                        <a href="product-detail.html?id=8" class="btn btn-sm">View Details</a>
+                        <a href="product-detail.html?id=8&stylist=true" class="ai-link">🤖 AI Stylist</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

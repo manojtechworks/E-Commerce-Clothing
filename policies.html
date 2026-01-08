@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="login.html" class="icon-btn" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Policies Page -->
+    <section class="policies-page">
+        <div class="container">
+            <div class="policies-nav">
+                <a href="#privacy" class="policy-link active" onclick="showPolicy('privacy')">Privacy Policy</a>
+                <a href="#terms" class="policy-link" onclick="showPolicy('terms')">Terms & Conditions</a>
+                <a href="#returns" class="policy-link" onclick="showPolicy('returns')">Return & Refund Policy</a>
+                <a href="#shipping" class="policy-link" onclick="showPolicy('shipping')">Shipping Policy</a>
+            </div>
+
+            <div class="policy-content">
+                <!-- Privacy Policy -->
+                <div class="policy-section" id="privacySection">
+                    <h1>Privacy Policy</h1>
+                    <p><strong>Last updated:</strong> March 2024</p>
+                    
+                    <h2>1. Information We Collect</h2>
+                    <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support.</p>
+                    
+                    <h2>2. How We Use Your Information</h2>
+                    <p>We use the information we collect to process transactions, send you updates, improve our services, and personalize your experience.</p>
+                    
+                    <h2>3. Information Sharing</h2>
+                    <p>We do not sell your personal information. We may share information with service providers who assist us in operating our website and conducting our business.</p>
+                    
+                    <h2>4. Data Security</h2>
+                    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                    
+                    <h2>5. Your Rights</h2>
+                    <p>You have the right to access, update, or delete your personal information at any time by contacting us or updating your account settings.</p>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="policy-section" id="termsSection" style="display: none;">
+                    <h1>Terms & Conditions</h1>
+                    <p><strong>Last updated:</strong> March 2024</p>
+                    
+                    <h2>1. Acceptance of Terms</h2>
+                    <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                    
+                    <h2>2. Use License</h2>
+                    <p>Permission is granted to temporarily download one copy of the materials on our website for personal, non-commercial transitory viewing only.</p>
+                    
+                    <h2>3. Product Information</h2>
+                    <p>We strive to provide accurate product descriptions and images. However, we do not warrant that product descriptions or images are accurate, complete, or current.</p>
+                    
+                    <h2>4. Pricing</h2>
+                    <p>All prices are subject to change without notice. We reserve the right to modify prices at any time.</p>
+                    
+                    <h2>5. Limitation of Liability</h2>
+                    <p>In no event shall FASHION be liable for any damages arising out of the use or inability to use the materials on this website.</p>
+                </div>
+
+                <!-- Return & Refund Policy -->
+                <div class="policy-section" id="returnsSection" style="display: none;">
+                    <h1>Return & Refund Policy</h1>
+                    <p><strong>Last updated:</strong> March 2024</p>
+                    
+                    <h2>1. Return Eligibility</h2>
+                    <p>Items must be returned within 30 days of receipt, in their original condition with tags attached and original packaging.</p>
+                    
+                    <h2>2. Return Process</h2>
+                    <p>To initiate a return, please contact our customer service team or log into your account and request a return. A return label will be provided.</p>
+                    
+                    <h2>3. Refunds</h2>
+                    <p>Refunds will be processed within 5-10 business days after we receive your returned item. Original shipping costs are non-refundable unless the item was defective.</p>
+                    
+                    <h2>4. Exchanges</h2>
+                    <p>We offer size and color exchanges for items within 30 days of purchase, subject to availability.</p>
+                    
+                    <h2>5. Non-Returnable Items</h2>
+                    <p>Sale items, personalized items, and items without tags cannot be returned.</p>
+                </div>
+
+                <!-- Shipping Policy -->
+                <div class="policy-section" id="shippingSection" style="display: none;">
+                    <h1>Shipping Policy</h1>
+                    <p><strong>Last updated:</strong> March 2024</p>
+                    
+                    <h2>1. Shipping Methods</h2>
+                    <p>We offer standard shipping (5-7 business days) and express shipping (2-3 business days) options.</p>
+                    
+                    <h2>2. Shipping Costs</h2>
+                    <p>Shipping costs are calculated at checkout based on weight, destination, and selected shipping method. Free shipping is available on orders over $100.</p>
+                    
+                    <h2>3. International Shipping</h2>
+                    <p>We ship to over 50 countries worldwide. International shipping times vary by location and may be subject to customs delays.</p>
+                    
+                    <h2>4. Order Processing</h2>
+                    <p>Orders are typically processed within 1-2 business days. You will receive a shipping confirmation email with tracking information once your order ships.</p>
+                    
+                    <h2>5. Shipping Delays</h2>
+                    <p>While we strive to meet all delivery estimates, we are not responsible for delays caused by weather, customs, or other factors beyond our control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showPolicy(policy) {
+            document.querySelectorAll('.policy-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.policy-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(policy + 'Section').style.display = 'block';
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

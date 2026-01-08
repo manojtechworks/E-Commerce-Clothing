@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="login.html" class="icon-btn" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-wrapper">
+                <!-- Image Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=1200&fit=crop" alt="Product Main" id="mainImage">
+                        <button class="texture-zoom-btn" id="textureZoomBtn" title="Zoom Texture">
+                            🔍 Live Fabric Feel
+                        </button>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="/images/tshirt.png" alt="Thumbnail 1" class="thumbnail active" onclick="changeMainImage(this)">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&h=200&fit=crop" alt="Thumbnail 2" class="thumbnail" onclick="changeMainImage(this)">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&h=200&fit=crop" alt="Thumbnail 3" class="thumbnail" onclick="changeMainImage(this)">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200&h=200&fit=crop" alt="Thumbnail 4" class="thumbnail" onclick="changeMainImage(this)">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-detail">
+                    <h1>Classic Denim Jacket</h1>
+                    <p class="product-sku">SKU: DEN-JKT-001</p>
+                    <p class="product-price-large">₹889.99</p>
+                    <p class="product-description">
+                        Premium quality denim jacket with a classic fit. Perfect for layering over your favorite tees or sweaters. Made from sustainable materials with attention to detail.
+                    </p>
+
+                    <!-- Size Selection -->
+                    <div class="selection-group">
+                        <label>Size:</label>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="S">S</button>
+                            <button class="size-btn" data-size="M">M</button>
+                            <button class="size-btn active" data-size="L">L</button>
+                            <button class="size-btn" data-size="XL">XL</button>
+                        </div>
+                    </div>
+
+                    <!-- Color Selection -->
+                    <div class="selection-group">
+                        <label>Color:</label>
+                        <div class="color-options">
+                            <button class="color-btn active" data-color="blue" style="background: #0066cc;" title="Blue"></button>
+                            <button class="color-btn" data-color="black" style="background: #000;" title="Black"></button>
+                            <button class="color-btn" data-color="light-blue" style="background: #87ceeb;" title="Light Blue"></button>
+                        </div>
+                    </div>
+
+                    <!-- Stock Status -->
+                    <p class="stock-status in-stock">✓ In Stock</p>
+
+                    <!-- Actions -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" onclick="addToCart()">Add to Cart</button>
+                        <button class="btn btn-outline btn-large" onclick="buyNow()">Buy Now</button>
+                        <button class="btn-icon-large" aria-label="Wishlist">♡</button>
+                    </div>
+
+                    <!-- AI Stylist -->
+                    <div class="ai-stylist-widget">
+                        <h3>🤖 AI Outfit Stylist</h3>
+                        <p>Get personalized outfit recommendations with this item</p>
+                        <button class="btn btn-outline" onclick="openAIStylist()">Try AI Stylist</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real People Fit Preview -->
+            <div class="fit-preview-section">
+                <h2>Real People Fit Preview</h2>
+                <p class="section-subtitle">See how this looks on different body types</p>
+                <div class="fit-preview-grid">
+                    <div class="fit-preview-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop" alt="Fit Preview 1">
+                        <div class="fit-info">
+                            <p><strong>Height:</strong> 5'8"</p>
+                            <p><strong>Weight:</strong> 160 lbs</p>
+                            <p><strong>Size:</strong> M</p>
+                        </div>
+                    </div>
+                    <div class="fit-preview-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop" alt="Fit Preview 2">
+                        <div class="fit-info">
+                            <p><strong>Height:</strong> 5'6"</p>
+                            <p><strong>Weight:</strong> 140 lbs</p>
+                            <p><strong>Size:</strong> S</p>
+                        </div>
+                    </div>
+                    <div class="fit-preview-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=600&fit=crop" alt="Fit Preview 3">
+                        <div class="fit-info">
+                            <p><strong>Height:</strong> 6'0"</p>
+                            <p><strong>Weight:</strong> 180 lbs</p>
+                            <p><strong>Size:</strong> L</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Texture Zoom Modal -->
+    <div class="modal" id="textureModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeTextureModal()">&times;</span>
+            <h2>Live Fabric Feel</h2>
+            <div class="texture-zoom-container">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop" alt="Fabric Texture" id="textureImage">
+                <p>Ultra-close view of fabric texture and quality</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function changeMainImage(thumb) {
+            document.getElementById('mainImage').src = thumb.src.replace('200&h=200', '800&h=1200');
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+        
+        function closeTextureModal() {
+            document.getElementById('textureModal').style.display = 'none';
+        }
+        
+        document.getElementById('textureZoomBtn').addEventListener('click', function() {
+            document.getElementById('textureModal').style.display = 'block';
+        });
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('textureModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

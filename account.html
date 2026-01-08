@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Fashion Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v3m0 16v3M5.64 5.64l2.12 2.12m8.48 8.48l2.12 2.12M1 12h3m16 0h3M5.64 18.36l2.12-2.12m8.48-8.48l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">LUXE</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <a href="account.html" class="icon-btn active" aria-label="Account">👤</a>
+                    <a href="cart.html" class="icon-btn cart-icon" aria-label="Cart">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Account Page -->
+    <section class="account-page">
+        <div class="container">
+            <h1 class="page-title fade-in">My Account</h1>
+            <div class="account-wrapper">
+                <div class="account-sidebar">
+                    <nav class="account-nav">
+                        <a href="#profile" class="account-nav-link active" onclick="showSection('profile')">Profile</a>
+                        <a href="#orders" class="account-nav-link" onclick="showSection('orders')">Order History</a>
+                        <a href="#wishlist" class="account-nav-link" onclick="showSection('wishlist')">Wishlist</a>
+                        <a href="#settings" class="account-nav-link" onclick="showSection('settings')">Settings</a>
+                    </nav>
+                </div>
+                <div class="account-content">
+                    <!-- Profile Section -->
+                    <div class="account-section" id="profileSection">
+                        <h2>Profile Details</h2>
+                        <form class="account-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="john.doe@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" value="+1 234 567 8900">
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" value="1990-01-01">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div class="account-section" id="ordersSection" style="display: none;">
+                        <h2>Order History</h2>
+                        <div class="order-item">
+                            <div class="order-header">
+                                <div>
+                                    <p><strong>Order #12345</strong></p>
+                                    <p>Placed on: March 15, 2024</p>
+                                </div>
+                                <div>
+                                    <p class="order-status">Delivered</p>
+                                    <p class="order-total">$151.67</p>
+                                </div>
+                            </div>
+                            <div class="order-products">
+                                <div class="order-product">
+                                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&h=100&fit=crop" alt="Product">
+                                    <div>
+                                        <p>Classic Denim Jacket</p>
+                                        <p>Size: L | Qty: 1</p>
+                                    </div>
+                                </div>
+                                <div class="order-product">
+                                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=100&h=100&fit=crop" alt="Product">
+                                    <div>
+                                        <p>Premium Cotton T-Shirt</p>
+                                        <p>Size: M | Qty: 1</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Section -->
+                    <div class="account-section" id="wishlistSection" style="display: none;">
+                        <h2>Wishlist</h2>
+                        <div class="wishlist-grid">
+                            <div class="wishlist-item">
+                                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200&h=200&fit=crop" alt="Product">
+                                <h3>Stylish Sneakers</h3>
+                                <p class="product-price">$119.99</p>
+                                <button class="btn btn-sm">Add to Cart</button>
+                                <button class="btn-icon" onclick="removeFromWishlist(this)">×</button>
+                            </div>
+                            <div class="wishlist-item">
+                                <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=200&h=200&fit=crop" alt="Product">
+                                <h3>Leather Boots</h3>
+                                <p class="product-price">$159.99</p>
+                                <button class="btn btn-sm">Add to Cart</button>
+                                <button class="btn-icon" onclick="removeFromWishlist(this)">×</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div class="account-section" id="settingsSection" style="display: none;">
+                        <h2>Settings</h2>
+                        <form class="account-form">
+                            <div class="form-group">
+                                <label>Notification Preferences</label>
+                                <label><input type="checkbox" checked> Email notifications</label>
+                                <label><input type="checkbox" checked> SMS notifications</label>
+                                <label><input type="checkbox"> Marketing emails</label>
+                            </div>
+                            <div class="form-group">
+                                <label>Change Password</label>
+                                <input type="password" placeholder="Current Password">
+                                <input type="password" placeholder="New Password">
+                                <input type="password" placeholder="Confirm New Password">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE</h3>
+                    <p>Premium clothing for the modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's</a></li>
+                        <li><a href="shop.html?category=women">Women's</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="policies.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Customer Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="policies.html">Shipping Info</a></li>
+                        <li><a href="policies.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUXE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showSection(section) {
+            document.querySelectorAll('.account-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.account-nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(section + 'Section').style.display = 'block';
+            event.target.classList.add('active');
+        }
+        
+        function removeFromWishlist(btn) {
+            btn.closest('.wishlist-item').remove();
+        }
+    </script>
+</body>
+</html>
